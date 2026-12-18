@@ -1,0 +1,304 @@
+{
+  "schema": "worldloom.extension/1",
+  "id": "coordinates",
+  "version": "1.0.0",
+  "title": "坐标与测地计算",
+  "requires": [],
+  "runtime": {
+    "provides": {
+      "calculation": [
+        "sphere.latitude.v1",
+        "sphere.longitude.v1",
+        "sphere.bearing.v1",
+        "sphere.distance.v1",
+        "sphere.declination.v1",
+        "sphere.elevation.v1",
+        "sphere.light.v1",
+        "sphere.latitude.v2",
+        "sphere.longitude.v2",
+        "sphere.bearing.v2",
+        "sphere.distance.v2",
+        "sphere.declination.v2",
+        "sphere.elevation.v2",
+        "sphere.light.v2",
+        "chart.u.v1",
+        "chart.v.v1",
+        "chart.bearing.v1",
+        "chart.distance.v1",
+        "chart.course.v1"
+      ]
+    }
+  },
+  "calculations": [
+    {
+      "id": "sphere.latitude",
+      "version": 1,
+      "provider": "sphere.latitude.v1",
+      "description": "沿大圆航行后的纬度。角度均用毫度，航向从正北顺时针计，弧长以圆心角表示。",
+      "inputs": [
+        "latitude",
+        "longitude",
+        "bearing",
+        "arc"
+      ],
+      "tests": []
+    },
+    {
+      "id": "sphere.longitude",
+      "version": 1,
+      "provider": "sphere.longitude.v1",
+      "description": "沿大圆航行后的东经，单位毫度。跨越经线后归入 [−180000, 180000)。",
+      "inputs": [
+        "latitude",
+        "longitude",
+        "bearing",
+        "arc"
+      ],
+      "tests": []
+    },
+    {
+      "id": "sphere.bearing",
+      "version": 1,
+      "provider": "sphere.bearing.v1",
+      "description": "到达时的前进航向，单位毫度。与经纬度使用相同步初输入，可连续越极。",
+      "inputs": [
+        "latitude",
+        "longitude",
+        "bearing",
+        "arc"
+      ],
+      "tests": []
+    },
+    {
+      "id": "sphere.distance",
+      "version": 1,
+      "provider": "sphere.distance.v1",
+      "description": "两处经纬度间的最短大圆距离。坐标用毫度，距离沿用半径的单位。",
+      "inputs": [
+        "latitudeA",
+        "longitudeA",
+        "latitudeB",
+        "longitudeB",
+        "radius"
+      ],
+      "tests": []
+    },
+    {
+      "id": "sphere.declination",
+      "version": 1,
+      "provider": "sphere.declination.v1",
+      "description": "圆轨道上恒星的赤纬，季相从春分起算。时间与年长同单位，倾角、初始轨道相位和输出均为毫度。",
+      "inputs": [
+        "time",
+        "year",
+        "tilt",
+        "phase"
+      ],
+      "tests": []
+    },
+    {
+      "id": "sphere.elevation",
+      "version": 1,
+      "provider": "sphere.elevation.v1",
+      "description": "恒星在当地地平线上的高度角。经纬度、赤纬、初始时角和结果用毫度，零时角为零经线正午。",
+      "inputs": [
+        "latitude",
+        "longitude",
+        "declination",
+        "time",
+        "day",
+        "hourOffset"
+      ],
+      "tests": []
+    },
+    {
+      "id": "sphere.light",
+      "version": 1,
+      "provider": "sphere.light.v1",
+      "description": "水平面接收的直射强度，随恒星高度角（毫度）投影，地平线下为零。可分别计算多颗恒星。",
+      "inputs": [
+        "elevation",
+        "normalFlux"
+      ],
+      "tests": []
+    },
+    {
+      "id": "sphere.latitude",
+      "version": 2,
+      "provider": "sphere.latitude.v2",
+      "description": "大圆航行后的连续纬度。输入与输出均为毫度，arc 为路程对应的圆心角。",
+      "inputs": [
+        "latitude",
+        "longitude",
+        "bearing",
+        "arc"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "sphere.longitude",
+      "version": 2,
+      "provider": "sphere.longitude.v2",
+      "description": "大圆航行后的连续东经。输出归入 [−180000,180000) 毫度。",
+      "inputs": [
+        "latitude",
+        "longitude",
+        "bearing",
+        "arc"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "sphere.bearing",
+      "version": 2,
+      "provider": "sphere.bearing.v2",
+      "description": "到达航向，正北为零，顺时针增大。与经纬度共用步初输入，按毫度连续计算。",
+      "inputs": [
+        "latitude",
+        "longitude",
+        "bearing",
+        "arc"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "sphere.distance",
+      "version": 2,
+      "provider": "sphere.distance.v2",
+      "description": "连续大圆距离。经纬度用毫度，输出沿用半径的单位。",
+      "inputs": [
+        "latitudeA",
+        "longitudeA",
+        "latitudeB",
+        "longitudeB",
+        "radius"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "sphere.declination",
+      "version": 2,
+      "provider": "sphere.declination.v2",
+      "description": "恒星赤纬，时间和周期同单位，轴倾角、初始季相与结果均为连续毫度。",
+      "inputs": [
+        "time",
+        "year",
+        "tilt",
+        "phase"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "sphere.elevation",
+      "version": 2,
+      "provider": "sphere.elevation.v2",
+      "description": "以连续毫度表示的恒星高度角。太阳日可为小数，初始时角从零经线正午起算。",
+      "inputs": [
+        "latitude",
+        "longitude",
+        "declination",
+        "time",
+        "day",
+        "hourOffset"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "sphere.light",
+      "version": 2,
+      "provider": "sphere.light.v2",
+      "description": "投影到水平面的直射通量。根据连续毫度高度角截去地平线以下的贡献。",
+      "inputs": [
+        "elevation",
+        "normalFlux"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "chart.u",
+      "version": 1,
+      "provider": "chart.u.v1",
+      "description": "按图层几何前进后的横坐标。geometry 取 plane、torus、sphere 或 poincare。距离与半径同单位。",
+      "inputs": [
+        "geometry",
+        "u",
+        "v",
+        "bearing",
+        "distance",
+        "radius"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "chart.v",
+      "version": 1,
+      "provider": "chart.v.v1",
+      "description": "按图层几何前进后的纵坐标，向下增大。位置用 0 到 1，航向从正北顺时针计毫度。",
+      "inputs": [
+        "geometry",
+        "u",
+        "v",
+        "bearing",
+        "distance",
+        "radius"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "chart.bearing",
+      "version": 1,
+      "provider": "chart.bearing.v1",
+      "description": "到达时的切向航向，单位毫度。位置与航向都从本步起点计算。",
+      "inputs": [
+        "geometry",
+        "u",
+        "v",
+        "bearing",
+        "distance",
+        "radius"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "chart.distance",
+      "version": 1,
+      "provider": "chart.distance.v1",
+      "description": "图层上两点的测地距离。u、v 从 0 到 1，输出沿用半径单位。平面和环面的跨度为两倍半径。",
+      "inputs": [
+        "geometry",
+        "u",
+        "v",
+        "toU",
+        "toV",
+        "radius"
+      ],
+      "tests": [],
+      "profile": "typed"
+    },
+    {
+      "id": "chart.course",
+      "version": 1,
+      "provider": "chart.course.v1",
+      "description": "沿最短路径到达目标的起始航向，单位毫度。重合点与球面对跖点需要另定航向。",
+      "inputs": [
+        "geometry",
+        "u",
+        "v",
+        "toU",
+        "toV"
+      ],
+      "tests": [],
+      "profile": "typed"
+    }
+  ]
+}
